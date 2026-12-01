@@ -1,10 +1,10 @@
-using Agent.Agentic.Abstractions.Extensions;
 using Blazored.Modal;
 using BlobStorage.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
 using MovieApp.Web.Agents;
 using MovieApp.Web.Components;
+using MovieApp.Web.Models;
 using MovieApp.Web.Services.Abstractions;
 using MovieApp.Web.Services.Implementations;
 using OllamaSharp;
@@ -25,10 +25,28 @@ namespace MovieApp.Web
 
             builder.Services.AddDbContextFactory<MovieAppContext>(o =>
             {
+#if DEBUG
+                o.UseInMemoryDatabase("MovieApp", o => o.EnableNullChecks());
+                o.UseAsyncSeeding(async (context, _, ct) =>
+                {
+                    var movies = context.Set<Movie>();
+                    var count = 30;
+                    for (var i = 0; i < count; i++)
+                    {
+                        movies.Add(new()
+                        {
+                            Title = $"Movie {i + 1}",
+                            LastPlayed = new DateTime(2026, 01, count - i),
+                        });
+                    }
+                    await context.SaveChangesAsync(ct);
+                });
+#else
                 o.UseSqlServer(builder.Configuration.GetConnectionString(nameof(MovieAppContext)));
+#endif
             });
 #if DEBUG
-            builder.Services.AddLocalBlobStorage("C:\\Users\\AGWDW\\Desktop\\Programing\\C#\\MovieCatalogue\\Movies");
+            builder.Services.AddLocalBlobStorage(@"C:\Users\AGWDW\Desktop\Programs\Temp");
 #else
             builder.Services.AddLocalBlobStorage("./Movies");
 #endif
@@ -43,8 +61,8 @@ namespace MovieApp.Web
                 return ollama;
 
             });
-            builder.Services.AddKeyedAgent<VideoDescriptionAgent>();
-            builder.Services.AddKeyedAgent<GeneralAgent>();
+            builder.Services.AddScoped<VideoDescriptionAgent>();
+            builder.Services.AddKeyedScoped(typeof(VideoDescriptionAgent), (s, k) => s.GetRequiredService<VideoDescriptionAgent>().Build(s));
 
             builder.Services.AddControllers();
             builder.Services.AddHttpClient<VideoDescriptionAgent>();

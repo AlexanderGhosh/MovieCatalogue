@@ -14,6 +14,18 @@ public class Movie : IMovieItem
     public TimeSpan? PausedAt { get; set; } = null;
     public TimeSpan? IntroStart { get; set; } = null;
     public TimeSpan? IntroEnd { get; set; } = null;
+    public DateTime? LastPlayed
+    {
+        get;
+        set
+        {
+            field = value;
+            TotalPlays++;
+        }
+    }
+
+    [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
+    public int TotalPlays { get; set; }
     public ICollection<MovieCollection> Collections { get; set; } = new HashSet<MovieCollection>();
     [NotMapped]
     public string Name => Title;
