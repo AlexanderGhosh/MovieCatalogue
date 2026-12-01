@@ -10,13 +10,14 @@ export function init() {
     items.addEventListener("mousemove", onMouseMove);
 
     cleanup = () => {
-        items?.removeEventListener("click", onClick);
+        items?.removeEventListener("mousedown", onClick);
+        window.removeEventListener("mouseup", onRelease);
+        items?.removeEventListener("mousemove", onMouseMove);
     };
 }
 
 function onClick() {
     beingHeld = true;
-    console.log('clicked')
 }
 
 function onRelease() {
