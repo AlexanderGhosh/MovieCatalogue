@@ -2,23 +2,30 @@
 @using MovieApp.Web.Models
 @using MovieApp.Web.Services.Abstractions
 
+@if (_movies.Length == 0)
+    return;
 <div draggable ="false">
+    <h2>Recent</h2>
     <style>
         .items {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
             overflow: hidden;
             white-space: nowrap;
+            padding: 5px;
+            padding-bottom: 10px;
             user-select: none;
             -webkit-user-select: none;
+        }
+
+        .item {
+            flex: 0 0 auto;
         }
 
         .item * {
             -webkit-user-drag: none;
             user-drag: none;
-        }
-
-        .item {
-            display: inline-block;
-            padding: 10px;
         }
 
         .items img {
@@ -29,7 +36,7 @@
     <div class="items">
         @foreach (var movie in _movies)
         {
-            <div class="item">
+            <div class="item" @onclick="() => OnClick(movie)">
                 <p style="color: white;" class="player-title">@movie.Title</p>
                 <ThumbnailComponent Image="@($"/api/Video/{movie.Id}/thumbnail?t={movie.ThumbnailBlobId}")" Width="180" />
             </div>
@@ -49,8 +56,17 @@
     protected override async Task OnParametersSetAsync()
     {
         _movies = [.. (await _movieService.GetAllMoviesAsync())
-            .Where(m => m.LastPlayed is not null)
-            .OrderByDescending(m => m.LastPlayed)];
+        .Where(m => m.LastPlayed is not null)
+        .OrderByDescending(m => m.LastPlayed)];
         await base.OnParametersSetAsync();
+    }
+
+    private async Task OnClick(Movie movie)
+    {
+        if (await Module.InvokeAsync<bool>("isClick"))
+        {
+            var _moviePath = $"/movie/{movie.Id}";
+            Navigation.NavigateTo(_moviePath);
+        }
     }
 }

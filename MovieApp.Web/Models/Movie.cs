@@ -24,7 +24,6 @@ public class Movie : IMovieItem
         }
     }
 
-    [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
     public int TotalPlays { get; set; }
     public ICollection<MovieCollection> Collections { get; set; } = new HashSet<MovieCollection>();
     [NotMapped]

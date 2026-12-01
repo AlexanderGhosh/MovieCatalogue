@@ -1,23 +1,34 @@
 let beingHeld = false;
 let items = null;
 let cleanup = null;
+let mouseDownStart = null;
+const CLICK_TIMOUT = 100; // ms
 
 export function init() {
     items = document.querySelector(".items");
     
-    items.addEventListener("mousedown", onClick);
+    items.addEventListener("mousedown", mouseDown);
     window.addEventListener("mouseup", onRelease);
     items.addEventListener("mousemove", onMouseMove);
 
     cleanup = () => {
-        items?.removeEventListener("mousedown", onClick);
+        items?.removeEventListener("mousedown", mouseDown);
         window.removeEventListener("mouseup", onRelease);
         items?.removeEventListener("mousemove", onMouseMove);
     };
 }
 
-function onClick() {
+export function isClick() {
+    let now = performance.now();
+    if (now - mouseDownStart >= CLICK_TIMOUT) {
+        return false;
+    }
+    return true;
+}
+
+function mouseDown() {
     beingHeld = true;
+    mouseDownStart = performance.now();
 }
 
 function onRelease() {
