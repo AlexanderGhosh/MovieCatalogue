@@ -2,20 +2,30 @@
 @using MovieApp.Web.Models
 @using MovieApp.Web.Services.Abstractions
 
-<div>
+<div draggable ="false">
     <style>
         .items {
             overflow: hidden;
             white-space: nowrap;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .item * {
+            -webkit-user-drag: none;
+            user-drag: none;
         }
 
         .item {
             display: inline-block;
             padding: 10px;
         }
+
+        .items img {
+            pointer-events: none;
+        }
     </style>
 
-    <button @onclick="@(async () => await Module.InvokeVoidAsync("onClick"))">Hello</button>
     <div class="items">
         @foreach (var movie in _movies)
         {

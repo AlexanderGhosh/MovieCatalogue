@@ -4,25 +4,30 @@ let cleanup = null;
 
 export function init() {
     items = document.querySelector(".items");
-
-    items.addEventListener("click", onClick);
+    
+    items.addEventListener("mousedown", onClick);
+    window.addEventListener("mouseup", onRelease);
+    items.addEventListener("mousemove", onMouseMove);
 
     cleanup = () => {
         items?.removeEventListener("click", onClick);
     };
 }
 
-export function onClick() {
+function onClick() {
     beingHeld = true;
-    console.log(items);
+    console.log('clicked')
 }
 
-export function getBeingHeld() {
-    return beingHeld;
+function onRelease() {
+    beingHeld = false;
 }
 
-export function getItems() {
-    return items;
+function onMouseMove(event) {
+    var x = event.movementX;
+    if (beingHeld) {
+        items.scrollLeft -= x;
+    }
 }
 
 export function dispose() {
