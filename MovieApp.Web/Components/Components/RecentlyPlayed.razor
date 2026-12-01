@@ -1,0 +1,46 @@
+﻿@inherits ScriptableComponent
+@using MovieApp.Web.Models
+@using MovieApp.Web.Services.Abstractions
+
+<div>
+    <style>
+        .items {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .item {
+            display: inline-block;
+            padding: 10px;
+        }
+    </style>
+
+    <button @onclick="@(async () => await Module.InvokeVoidAsync("onClick"))">Hello</button>
+    <div class="items">
+        @foreach (var movie in _movies)
+        {
+            <div class="item">
+                <p style="color: white;" class="player-title">@movie.Title</p>
+                <ThumbnailComponent Image="@($"/api/Video/{movie.Id}/thumbnail?t={movie.ThumbnailBlobId}")" Width="180" />
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    readonly IMovieService _movieService;
+    Movie[] _movies = [];
+
+    public RecentlyPlayed(IMovieService movieService)
+    {
+        _movieService = movieService;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _movies = [.. (await _movieService.GetAllMoviesAsync())
+            .Where(m => m.LastPlayed is not null)
+            .OrderByDescending(m => m.LastPlayed)];
+        await base.OnParametersSetAsync();
+    }
+}
