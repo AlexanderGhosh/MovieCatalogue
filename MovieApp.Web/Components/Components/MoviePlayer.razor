@@ -23,7 +23,11 @@
     public TimeSpan? ResumeAt { get; init; }
 
     [Parameter]
+    public EventCallback<OnPlayEventArgs> OnPlay { get; set; }
+
+    [Parameter]
     public EventCallback<OnPausedEventArgs> OnPaused { get; set; }
+    public record OnPlayEventArgs();
     public record OnPausedEventArgs(TimeSpan PausedAt, TimeSpan TotalDuration);
     private double _duration;
 
@@ -56,5 +60,9 @@
     }
 
 
-    private void OnPlay_() => _playing = true;
+    private void OnPlay_()
+    {
+        _playing = true;
+        OnPlay.InvokeAsync();
+    }
 }

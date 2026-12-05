@@ -17,7 +17,7 @@ namespace MovieApp.Web.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.13")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -57,6 +57,9 @@ namespace MovieApp.Web.Migrations
                     b.Property<TimeSpan?>("IntroStart")
                         .HasColumnType("time");
 
+                    b.Property<DateTime?>("LastPlayed")
+                        .HasColumnType("datetime2");
+
                     b.Property<TimeSpan?>("PausedAt")
                         .HasColumnType("time");
 
@@ -69,6 +72,9 @@ namespace MovieApp.Web.Migrations
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TotalPlays")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

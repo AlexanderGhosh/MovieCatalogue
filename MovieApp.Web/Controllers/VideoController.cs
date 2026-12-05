@@ -1,5 +1,5 @@
-﻿using Agent.Agentic.Abstractions.Extensions;
-using BlobStorage;
+﻿using BlobStorage;
+using Microsoft.Agents.AI;
 using Microsoft.AspNetCore.Mvc;
 using MovieApp.Web.Agents;
 using MovieApp.Web.Extensions;
@@ -87,7 +87,7 @@ namespace MovieApp.Web.Controllers
                 var message = $"""
                     movie or tv show name: {name}
                     """;
-                var agent = serviceProvider.GetRequiredAgent<VideoDescriptionAgent>();
+                var agent = serviceProvider.GetRequiredKeyedService<AIAgent>(typeof(VideoDescriptionAgent));
                 var response = await agent.RunAsync(message);
                 description ??= response.Text;
             }
@@ -100,7 +100,7 @@ namespace MovieApp.Web.Controllers
         {
             await _movieSvc.UpdateMovie(videoId, m =>
             {
-                m.IntroStart = start; 
+                m.IntroStart = start;
                 m.IntroEnd = end;
             });
             return Ok();
