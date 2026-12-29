@@ -43,7 +43,22 @@ namespace MovieApp.Web.Components.Pages
             Layout.OnClickButton4 = _ => _reverseOrder ^= true;
         }
 
-
+        private IEnumerable<IMovieItem> AllItems
+        {
+            get
+            {
+                var defaultSort = _collections.Cast<IMovieItem>().Concat(_movies);
+                defaultSort = _reverseOrder ? defaultSort.Reverse() : defaultSort;
+                return _sortOptions switch
+                {
+                    SortOptions.Default => defaultSort,
+                    SortOptions.AddedOn => defaultSort.OrderBy(x => x.AddedOn, _reverseOrder),
+                    SortOptions.Name => defaultSort.OrderBy(x => x.Name, _reverseOrder),
+                    _ => defaultSort,
+                };
+            }
+        }  
+            
         private IEnumerable<IMovieItem> Items
         {
             get

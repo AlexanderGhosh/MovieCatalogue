@@ -48,7 +48,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var item in string.IsNullOrWhiteSpace(_searchString) ? Items : Items.Where(x => x.Name.Contains(_searchString, StringComparison.OrdinalIgnoreCase)))
+                @foreach (var item in string.IsNullOrWhiteSpace(_searchString) ? Items : AllItems.Where(x => x.Name.Contains(_searchString, StringComparison.OrdinalIgnoreCase)))
                 {
                     @if (item is MovieCollection collection)
                     {
