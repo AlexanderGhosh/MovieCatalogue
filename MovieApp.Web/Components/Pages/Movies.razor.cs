@@ -33,7 +33,7 @@ namespace MovieApp.Web.Components.Pages
         [CascadingParameter]
         public MainLayout Layout { get; set; } = default!;
 
-        protected override async Task OnInitializedAsync()
+        protected override async Task OnParametersSetAsync()
         {
             _movies = await GetMovies();
             _collections = await GetCollections();

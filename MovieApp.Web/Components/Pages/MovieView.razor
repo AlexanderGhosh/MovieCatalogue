@@ -34,7 +34,7 @@
 </style>
 <div style="background-color: black;">
     <div class="player-layout">
-        <MoviePlayer MovieId="@MovieId" ResumeAt="_movie.PausedAt" OnPaused="MoviePaused" />
+        <MoviePlayer MovieId="@MovieId" ResumeAt="_movie.PausedAt" OnPaused="MoviePaused" OnPlay="MoviePlayed" />
         <div class="player-meta">
             <p style="color: white;" class="player-title">@_movie?.Title</p>
             <p style="color: mediumpurple;">@_movie?.Description</p>
@@ -71,5 +71,10 @@
             || args.PausedAt.TotalSeconds <= StartOfMovieWindow_Ratio * args.TotalDuration.TotalSeconds
             || value <= TimeSpan.Zero) value = null;
         await _movieService.UpdateMovie(MovieId, m => m.PausedAt = value);
+    }
+
+    private async Task MoviePlayed(MoviePlayer.OnPlayEventArgs args)
+    {
+        await _movieService.UpdateMovie(MovieId, m => m.LastPlayed = DateTime.UtcNow);
     }
 }

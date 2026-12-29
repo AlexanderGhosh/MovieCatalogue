@@ -8,8 +8,18 @@ namespace MovieApp.Web
 {
     public class MovieService(IDbContextFactory<MovieAppContext> contextFactory, IBlobStorage blobStorage) : IMovieService
     {
-        private Task<MovieAppContext> GetContext(CancellationToken ct = default)
-            => contextFactory.CreateDbContextAsync(ct);
+#if DEBUG
+        private static int _inited;
+#endif
+        private async Task<MovieAppContext> GetContext(CancellationToken ct = default)
+        {
+            var context = await contextFactory.CreateDbContextAsync(ct);
+#if DEBUG
+            if (Interlocked.CompareExchange(ref _inited, 1, 0) == 0)
+                await context.Database.EnsureCreatedAsync(ct);
+#endif
+            return context;
+        }
 
         public async Task UploadMovieAsync(Movie movie, MovieContent? content, CancellationToken ct = default)
         {
