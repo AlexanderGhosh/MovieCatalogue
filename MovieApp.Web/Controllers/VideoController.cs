@@ -87,7 +87,7 @@ namespace MovieApp.Web.Controllers
                 var message = $"""
                     movie or tv show name: {name}
                     """;
-                var agent = serviceProvider.GetRequiredAgent<VideoDescriptionAgent>();
+                var agent = serviceProvider.GetAgent<VideoDescriptionAgent>();
                 var response = await agent.RunAsync(message);
                 description ??= response.Text;
             }

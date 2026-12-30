@@ -43,8 +43,8 @@ namespace MovieApp.Web
                 return ollama;
 
             });
-            builder.Services.AddKeyedAgent<VideoDescriptionAgent>();
-            builder.Services.AddKeyedAgent<GeneralAgent>();
+            builder.Services.AddAgent<VideoDescriptionAgent>();
+            builder.Services.AddAgent<GeneralAgent>();
 
             builder.Services.AddControllers();
             builder.Services.AddHttpClient<VideoDescriptionAgent>();

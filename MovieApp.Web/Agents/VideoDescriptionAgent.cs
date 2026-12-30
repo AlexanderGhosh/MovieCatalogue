@@ -18,13 +18,14 @@ namespace MovieApp.Web.Agents
             Do not preface with the contents name or add a foreword.
             The description will be used as the description of the content as is.
             """;
-        public AIAgent Build(IServiceProvider serviceProvider, params IEnumerable<AITool> additionalTools)
+        public Task<AIAgent> Build(IServiceProvider serviceProvider, params IEnumerable<AITool> additionalTools)
         {
             var innerChatClient = serviceProvider.GetRequiredService<IChatClient>();
             var httpContext = serviceProvider.GetRequiredService<HttpClient>();
             var webSearch = new WebSearchTool(httpContext, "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");
             var searchTool = AIFunctionFactory.Create(webSearch.SearchAsync, name: "web_search");
-            return new ChatClientAgent(innerChatClient, instructions: Instructions, tools: [searchTool]);
+            var res = new ChatClientAgent(innerChatClient, instructions: Instructions, tools: [searchTool]);
+            return Task.FromResult<AIAgent>(res);
         }
     }
 }
