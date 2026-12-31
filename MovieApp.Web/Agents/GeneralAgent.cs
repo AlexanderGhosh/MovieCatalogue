@@ -1,4 +1,4 @@
-﻿using Agent.Agentic.Abstractions;
+﻿using Alex.Core.Agentic.Abstractions;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 

@@ -1,4 +1,4 @@
-﻿using Agent.Agentic.Abstractions.Extensions;
+﻿using Alex.Core.Agentic.Abstractions.Extensions;
 using Alex.Core.BlobStorage;
 using Microsoft.AspNetCore.Mvc;
 using MovieApp.Web.Agents;

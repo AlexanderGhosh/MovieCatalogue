@@ -1,4 +1,4 @@
-using Agent.Agentic.Abstractions.Extensions;
+using Alex.Core.Agentic.Abstractions.Extensions;
 using Blazored.Modal;
 using Alex.Core.BlobStorage.Extensions;
 using Microsoft.EntityFrameworkCore;
