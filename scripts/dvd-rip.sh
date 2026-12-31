@@ -134,7 +134,7 @@ if [[ "$IS_TV_SHOW" == "true" ]]; then
             continue
         fi
         log "Processing title $title: $name (${seconds}s, off by ${diff}s)"
-        EPISODE_NAME="$DVD_NAME E$INDEX"
+        EPISODE_NAME="$DVD_NAME E$((INDEX + TITLE_OFFSET))"
         "$0" -t "$title" -n "$EPISODE_NAME" --no-eject < /dev/null
         (( INDEX++ ))
     done < <(episode_splitter.sh "${SPLITTER_ARGS[@]}")
