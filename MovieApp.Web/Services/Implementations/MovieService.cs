@@ -1,4 +1,4 @@
-﻿using BlobStorage;
+﻿using Alex.Core.BlobStorage;
 using Microsoft.EntityFrameworkCore;
 using MovieApp.Web.Models;
 using MovieApp.Web.Services.Abstractions;

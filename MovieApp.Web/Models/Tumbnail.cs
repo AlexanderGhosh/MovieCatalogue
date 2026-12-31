@@ -1,4 +1,4 @@
-﻿using BlobStorage;
+﻿using Alex.Core.BlobStorage;
 
 namespace MovieApp.Web.Models
 {

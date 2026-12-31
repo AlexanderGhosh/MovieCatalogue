@@ -1,5 +1,5 @@
 ﻿using Agent.Agentic.Abstractions.Extensions;
-using BlobStorage;
+using Alex.Core.BlobStorage;
 using Microsoft.AspNetCore.Mvc;
 using MovieApp.Web.Agents;
 using MovieApp.Web.Extensions;

@@ -1,6 +1,6 @@
 using Agent.Agentic.Abstractions.Extensions;
 using Blazored.Modal;
-using BlobStorage.Extensions;
+using Alex.Core.BlobStorage.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.AI;
 using MovieApp.Web.Agents;
