@@ -4,9 +4,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Folder Name="/Libs/">
-    <Project Path="Libs/HandBreakSDK/HandBreakSDK.csproj" Id="6309210f-cf65-4f96-90e9-6640fe3b60b5" />
-  </Folder>
   <Folder Name="/.github/" />
   <Folder Name="/.github/workflows/">
     <File Path=".github/workflows/build-test-deploy.yaml" />
