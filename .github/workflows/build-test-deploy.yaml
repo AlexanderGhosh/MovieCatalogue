@@ -10,6 +10,9 @@ jobs:
   deploy:
     needs: build-test
     uses: ./.github/workflows/deploy.yaml
+    permissions:
+      contents: read
+      packages: write
     with:
       environment: OnPremise
     secrets: inherit
