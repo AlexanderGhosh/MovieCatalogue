@@ -39,7 +39,7 @@ jobs:
           build-args: |
             blob_path=${{ vars.BLOB_PATH }}
           secrets: |
-            nuget_token=${{ secrets.NUGET_TOKENS }}
+            nuget_token=${{ secrets.NUGET_TOKEN }}
             mssql_sa_password=${{ secrets.SQL_SA_PASSWORD }}
             mssql_user_password=${{ secrets.SQL_USER_PASSWORD }}
 
