@@ -27,11 +27,9 @@ namespace MovieApp.Web
             {
                 o.UseSqlServer(builder.Configuration.GetConnectionString(nameof(MovieAppContext)));
             });
-#if DEBUG
-            builder.Services.AddLocalBlobStorage("C:\\Users\\AGWDW\\Desktop\\Programing\\C#\\MovieCatalogue\\Movies");
-#else
-            builder.Services.AddLocalBlobStorage("./Movies");
-#endif
+            var blobPath = builder.Configuration["BlobStorage:Path"]!;
+            builder.Services.AddLocalBlobStorage(blobPath);
+            
             builder.Services.AddScoped<IMovieService, MovieService>();
             builder.Services.AddScoped<IDragDropService, DragDropService>();
             builder.Services.AddScoped<IAudioPlayer, AudioPlayer>();
@@ -98,8 +96,13 @@ namespace MovieApp.Web
                 //        Console.WriteLine($"[{++i}/{names.Length}] {n} Done");
                 //    }
             }
-
-            app.Run();
+            using (var scope = app.Services.CreateScope())
+            {
+                var factory = scope.ServiceProvider.GetRequiredService<IDbContextFactory<MovieAppContext>>();
+                var context = await factory.CreateDbContextAsync();
+                await context.Database.MigrateAsync();
+            }
+            await app.RunAsync();
         }
     }
 }

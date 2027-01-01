@@ -4,24 +4,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Folder Name="/.github/" />
-  <Folder Name="/.github/workflows/">
-    <File Path=".github/workflows/build-test-deploy.yaml" />
-    <File Path=".github/workflows/build-test.yaml" />    
-    <File Path=".github/workflows/deploy.yaml" />
-  </Folder>  
-  <Folder Name="/deploy/" />  
-  <Folder Name="/deploy/ubuntu/" />  
-  <Folder Name="/deploy/ubuntu/nginx/">
-    <File Path="deploy/ubuntu/nginx/config.conf" />
-  </Folder>
-  <Folder Name="/deploy/ubuntu/systemd/">
-    <File Path="deploy/ubuntu/systemd/moviecatalogue.service" />
-  </Folder>
-  <Folder Name="/scripts/">
-    <File Path="scripts/episode_splitter.sh" />
-    <File Path="scripts/dvd-rip.sh" />
-    <File Path="scripts/upscale-video.sh" />
-  </Folder>
   <Project Path="MovieApp.Web/MovieApp.Web.csproj" Id="9daabbdd-e4fb-4eb1-ac28-fcbc41fb5698" />
 </Solution>

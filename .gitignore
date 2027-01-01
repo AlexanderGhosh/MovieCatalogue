@@ -6,6 +6,7 @@
 # Extra
 *.blob
 manifest.json
+.env
 
 # User-specific files
 *.rsuser

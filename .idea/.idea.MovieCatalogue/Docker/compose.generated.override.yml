@@ -1,0 +1,22 @@
+# This is a generated file. Not intended for manual editing.
+services:
+  movieapp.web:
+    build:
+      context: "C:\\Users\\AGWDW\\Desktop\\Programs\\MovieCatalogue"
+      dockerfile: "Dockerfile"
+      target: "build"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net10.0/MovieApp.Web.dll"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ASPNETCORE_STATICWEBASSETS: "/app/bin/Debug/net10.0/MovieApp.Web.staticwebassets.runtime.CT.json"
+    image: "movieapp.web:dev"
+    ports: []
+    volumes:
+    - "C:\\Users\\AGWDW\\Desktop\\Programs\\MovieCatalogue\\MovieApp.Web:/app:rw"
+    - "C:\\Users\\AGWDW\\Desktop\\Programs\\MovieCatalogue:/src:rw"
+    - "C:\\Users\\AGWDW\\AppData\\Roaming\\Microsoft\\UserSecrets:/root/.microsoft/usersecrets"
+    - "C:\\Users\\AGWDW\\.nuget\\packages:/root/.nuget/packages"
+    working_dir: "/app"
