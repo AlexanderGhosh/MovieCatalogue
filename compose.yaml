@@ -8,7 +8,7 @@
     ports:
       - "8080:8080"
     environment:
-      BlobStorage__Path: ${BLOB_PATH}
+      BlobStorage__Path: /data/blobs
       ConnectionStrings__MovieAppContext: "Server=db,1433;Database=MovieCatalogue;User Id=movieapp;Password=${SQL_USER_PASSWORD};TrustServerCertificate=True;"
     volumes:
       - ${BLOB_PATH}:/data/blobs

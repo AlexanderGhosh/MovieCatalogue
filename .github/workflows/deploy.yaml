@@ -36,14 +36,14 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/alexanderghosh/movie_catalogue:latest
-          build-args: |
-            blob_path=${{ vars.BLOB_PATH }}
           secrets: |
             nuget_token=${{ secrets.NUGET_TOKEN }}
-            mssql_sa_password=${{ secrets.SQL_SA_PASSWORD }}
-            mssql_user_password=${{ secrets.SQL_USER_PASSWORD }}
 
       - name: Deploy to server
+        env:
+          BLOB_PATH: ${{ vars.BLOB_PATH }}
+          MSSQL_SA_PASSWORD: ${{ secrets.SQL_SA_PASSWORD }}
+          SQL_USER_PASSWORD: ${{ secrets.SQL_USER_PASSWORD }}
         run: |
           docker compose pull
           docker compose up -d --remove-orphans
