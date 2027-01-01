@@ -11,7 +11,7 @@
       BlobStorage__Path: /data/blobs
       ConnectionStrings__MovieAppContext: "Server=db,1433;Database=MovieCatalogue;User Id=movieapp;Password=${SQL_USER_PASSWORD};TrustServerCertificate=True;"
     volumes:
-      - ${BLOB_PATH}:/data/blobs
+      - blobs:/data/blobs
     depends_on:
      db-init:
       condition: service_completed_successfully
@@ -48,8 +48,9 @@
     image: ghcr.io/alexanderghosh/movie_catalogue:latest
     user: root
     volumes:
-      - ${BLOB_PATH}:/data/blobs
+      - blobs:/data/blobs
     entrypoint: ["sh", "-c", "chown -R $$APP_UID:$$APP_UID /data/blobs"]
     
 volumes:
+  blobs:
   mssql-data:
