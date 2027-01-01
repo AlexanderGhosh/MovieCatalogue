@@ -1,0 +1,13 @@
+**/bin
+**/obj
+.env
+**/.idea
+**/.git
+**/.github
+**/.vs
+**/deploy
+**/appsettings.Development.json
+**/*.user
+compose.yaml
+Dockerfile
+**/Dockerfile

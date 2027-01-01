@@ -1,0 +1,53 @@
+﻿services:
+  movieapp.web:
+    image: movieapp.web
+    build:
+      context: .
+      dockerfile: Dockerfile
+      secrets:
+        - nuget_token
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      BlobStorage__Path: /data/blobs
+      ConnectionStrings__MovieAppContext: "Server=db,1433;Database=MovieCatalogue;User Id=movieapp;Password=${APP_DB_PASSWORD};TrustServerCertificate=True;"
+    volumes:
+      - C:\Users\AGWDW\Desktop\Temp\Blob:/data/blobs
+    depends_on:
+     db-init:
+      condition: service_completed_successfully
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1"
+      interval: 10s
+      retries: 10
+      start_period: 30s
+      
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SQLCMDPASSWORD: ${MSSQL_SA_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    volumes:
+      - ./scripts/init-db.sql:/init-db.sql:ro
+    entrypoint: [ "/opt/mssql-tools18/bin/sqlcmd", "-C", "-b", "-S", "db", "-U", "sa", "-i", "/init-db.sql" ]
+
+
+secrets:
+  nuget_token:
+    environment: NUGET_TOKEN
+    
+volumes:
+  mssql-data:

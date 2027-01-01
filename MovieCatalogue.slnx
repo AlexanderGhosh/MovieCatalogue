@@ -23,5 +23,8 @@
     <File Path="scripts/dvd-rip.sh" />
     <File Path="scripts/upscale-video.sh" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+  </Folder>
   <Project Path="MovieApp.Web/MovieApp.Web.csproj" Id="9daabbdd-e4fb-4eb1-ac28-fcbc41fb5698" />
 </Solution>
