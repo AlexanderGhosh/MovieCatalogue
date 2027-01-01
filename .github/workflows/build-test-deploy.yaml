@@ -19,8 +19,12 @@ jobs:
       contents: read
       packages: write
     secrets: inherit
+    with:
+      environment: OnPremise
   deploy-prod:
     if: github.event_name == 'push'
     needs: build-test
     uses: ./.github/workflows/deploy-prod.yaml
     secrets: inherit
+    with:
+      environment: OnPremise
