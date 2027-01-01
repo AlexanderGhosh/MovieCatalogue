@@ -13,7 +13,7 @@
       BlobStorage__Path: /data/blobs
       ConnectionStrings__MovieAppContext: "Server=db,1433;Database=MovieCatalogue;User Id=movieapp;Password=${APP_DB_PASSWORD};TrustServerCertificate=True;"
     volumes:
-      - C:\Users\AGWDW\Desktop\Temp\Blob:/data/blobs
+      - ${DISK_BLOB_PATH}:/data/blobs
     depends_on:
      db-init:
       condition: service_completed_successfully
