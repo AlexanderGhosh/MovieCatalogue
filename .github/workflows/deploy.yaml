@@ -45,7 +45,6 @@ jobs:
 
       - name: Deploy to server
         run: |
-          cd /opt/my-blazor-app
           docker compose pull
           docker compose up -d --remove-orphans
 
