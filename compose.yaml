@@ -37,7 +37,7 @@
         condition: service_healthy
     environment:
       SQLCMDPASSWORD: ${MSSQL_SA_PASSWORD}
-      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      SQL_USER_PASSWORD: ${SQL_USER_PASSWORD}
     volumes:
       - ./scripts/init-db.sql:/init-db.sql:ro
     entrypoint: [ "/opt/mssql-tools18/bin/sqlcmd", "-C", "-b", "-S", "db", "-U", "sa", "-i", "/init-db.sql" ]
