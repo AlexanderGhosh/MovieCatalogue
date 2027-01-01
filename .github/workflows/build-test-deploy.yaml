@@ -1,5 +1,9 @@
 name: build-test-deploy
 on:
+  workflow_call:
+  pull_request:
+    types: [ opened, synchronize, reopened, labeled ]
+    branches: [ main ]
   push:
     branches: [ main ]
 
@@ -7,12 +11,16 @@ jobs:
   build-test:
     uses: ./.github/workflows/build-test.yaml
     secrets: inherit
-  deploy:
+  deploy-pr:
+    if: github.event_name == 'pull_request'
     needs: build-test
-    uses: ./.github/workflows/deploy.yaml
+    uses: ./.github/workflows/deploy-staging.yaml
     permissions:
       contents: read
       packages: write
-    with:
-      environment: OnPremise
+    secrets: inherit
+  deploy-prod:
+    if: github.event_name == 'push'
+    needs: build-test
+    uses: ./.github/workflows/deploy-prod.yaml
     secrets: inherit
