@@ -4,14 +4,12 @@
     build:
       context: .
       dockerfile: Dockerfile
-      secrets:
-        - nuget_token
     restart: unless-stopped
     ports:
       - "8080:8080"
     environment:
-      BlobStorage__Path: /data/blobs
-      ConnectionStrings__MovieAppContext: "Server=db,1433;Database=MovieCatalogue;User Id=movieapp;Password=${APP_DB_PASSWORD};TrustServerCertificate=True;"
+      BlobStorage__Path: ${BLOB_PATH}
+      ConnectionStrings__MovieAppContext: "Server=db,1433;Database=MovieCatalogue;User Id=movieapp;Password=${SQL_USER_PASSWORD};TrustServerCertificate=True;"
     volumes:
       - ${DISK_BLOB_PATH}:/data/blobs
     depends_on:
@@ -43,11 +41,6 @@
     volumes:
       - ./scripts/init-db.sql:/init-db.sql:ro
     entrypoint: [ "/opt/mssql-tools18/bin/sqlcmd", "-C", "-b", "-S", "db", "-U", "sa", "-i", "/init-db.sql" ]
-
-
-secrets:
-  nuget_token:
-    environment: NUGET_TOKEN
     
 volumes:
   mssql-data:

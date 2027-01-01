@@ -1,7 +1,7 @@
 IF DB_ID('MovieCatalogue') IS NULL CREATE DATABASE MovieCatalogue;
 GO
 IF SUSER_ID('movieapp') IS NULL
-    CREATE LOGIN movieapp WITH PASSWORD = '$(APP_DB_PASSWORD)';
+    CREATE LOGIN movieapp WITH PASSWORD = '$(SQL_SA_PASSWORD)';
 GO
 USE MovieCatalogue;
 IF USER_ID('movieapp') IS NULL CREATE USER movieapp FOR LOGIN movieapp;
