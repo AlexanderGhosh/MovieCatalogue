@@ -35,7 +35,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/movie_catalogue:latest
+          tags: ghcr.io/alexanderghosh/movie_catalogue:latest
           build-args: |
             blob_path=${{ vars.BLOB_PATH }}
           secrets: |
