@@ -1,0 +1,3 @@
+services:
+  movieapp.web:
+    image: ghcr.io/alexanderghosh/movie_catalogue:latest

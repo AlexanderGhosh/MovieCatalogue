@@ -41,6 +41,7 @@ jobs:
 
       - name: Deploy to server
         env:
+          COMPOSE_FILE: compose.yaml:compose.cicd.yaml
           BLOB_PATH: ${{ vars.BLOB_PATH }}
           MSSQL_SA_PASSWORD: ${{ secrets.SQL_SA_PASSWORD }}
           SQL_USER_PASSWORD: ${{ secrets.SQL_USER_PASSWORD }}
