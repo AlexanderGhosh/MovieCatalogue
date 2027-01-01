@@ -6,7 +6,7 @@ COPY . .
 
 RUN dotnet nuget add source "https://nuget.pkg.github.com/alexanderghosh/index.json" --name github
 
-RUN --mount=type=secret,id=nuget_token \
+RUN --mount=type=secret,id=nuget_token,required=true \
     NuGetPackageSourceCredentials_github="Username=alexanderghosh;Password=$(cat /run/secrets/nuget_token)" \
     dotnet restore MovieApp.Web/MovieApp.Web.csproj
 
